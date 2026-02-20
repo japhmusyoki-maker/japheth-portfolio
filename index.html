@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Japheth Musyoki - IT Student & Developer</title>
+    
+    <!-- Security Headers Meta Tags -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; font-src 'self' https://cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src 'self';">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    
+    <!-- Font Awesome CDN with integrity for security -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" 
+          integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg==" 
+          crossorigin="anonymous" 
+          referrerpolicy="no-referrer">
+
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --text-color: #1f2937;
+            --light-text: #6b7280;
+            --background: #ffffff;
+            --section-bg: #f3f4f6;
+            --transition: all 0.3s ease;
+            --error-color: #dc2626;
+            --success-color: #059669;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--background);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-links a.active {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 100px 20px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .profile-image-container {
+            margin-bottom: 2rem;
+        }
+
+        .profile-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 5px solid white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            object-fit: cover;
+            animation: fadeInScale 1s ease forwards;
+        }
+
+        @keyframes fadeInScale {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s ease 0.3s forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .tagline {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s ease 0.6s forwards;
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s ease 0.9s forwards;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: white;
+            color: var(--primary-color);
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s ease 1.2s forwards;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 0;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        section:nth-child(even) {
+            background: var(--section-bg);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--text-color);
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+            color: var(--light-text);
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-number {
+            display: block;
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            line-height: 1;
+        }
+
+        .stat-label {
+            color: var(--light-text);
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .skill-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .skill-card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .skill-card h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-card p {
+            color: var(--light-text);
+            font-size: 0.9rem;
+        }
+
+        /* Personal Qualities Section */
+        .qualities {
+            background: var(--section-bg);
+        }
+
+        .qualities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .quality-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: var(--transition);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .quality-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .quality-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .quality-card i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .quality-card h3 {
+            margin-bottom: 1rem;
+            color: var(--text-color);
+        }
+
+        .quality-card p {
+            color: var(--light-text);
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        /* Potential Section */
+        .potential {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .potential-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .potential-text p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .potential-quote {
+            margin-top: 3rem;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            font-size: 1.5rem;
+            font-style: italic;
+        }
+
+        .potential-quote i {
+            font-size: 2rem;
+            margin-right: 1rem;
+            opacity: 0.8;
+        }
+
+        .potential-quote p {
+            display: inline;
+            font-size: 1.3rem;
+        }
+
+        /* Contact Section */
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 4rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .contact-item i.fa-phone {
+            transform: rotate(90deg);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: var(--section-bg);
+            border-radius: 50%;
+            color: var(--text-color);
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .social-link:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .form-group {
+            position: relative;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .contact-form input.error,
+        .contact-form textarea.error {
+            border-color: var(--error-color);
+        }
+
+        .error-message {
+            color: var(--error-color);
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+
+        .error-message.visible {
+            display: block;
+        }
+
+        .submit-btn {
+            padding: 1rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .submit-btn.sending {
+            pointer-events: none;
+        }
+
+        .submit-btn.sending::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            top: 50%;
+            left: 50%;
+            margin-left: -10px;
+            margin-top: -10px;
+            border: 2px solid white;
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .form-status {
+            padding: 1rem;
+            border-radius: 5px;
+            margin-top: 1rem;
+            display: none;
+        }
+
+        .form-status.success {
+            display: block;
+            background: var(--success-color);
+            color: white;
+        }
+
+        .form-status.error {
+            display: block;
+            background: var(--error-color);
+            color: white;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--text-color);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .profile-image {
+                width: 150px;
+                height: 150px;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .tagline {
+                font-size: 1.2rem;
+            }
+            
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .qualities-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .potential-quote {
+                font-size: 1.2rem;
+                padding: 1.5rem;
+            }
+            
+            .potential-quote p {
+                font-size: 1.1rem;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .loading.fade-out {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid var(--section-bg);
+            border-top-color: var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        /* Sanitized Content */
+        .sanitized-content {
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
+
+        /* Image Security */
+        img {
+            max-width: 100%;
+            height: auto;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        /* Prevent dragging of images */
+        img {
+            -webkit-user-drag: none;
+            -khtml-user-drag: none;
+            -moz-user-drag: none;
+            -o-user-drag: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Animation -->
+    <div class="loading" id="loading">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="logo">JM</div>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#qualities" class="nav-link">Qualities</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Profile Picture -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="profile-image-container">
+                <!-- Add your profile picture here - save as japheth.jpg in the same folder -->
+                <img src="japheth.jpg" alt="Japheth Musyoki - Profile Picture" class="profile-image" onerror="this.onerror=null; this.src='https://via.placeholder.com/200x200/2563eb/ffffff?text=JM';">
+            </div>
+            <h1>Japheth Musyoki</h1>
+            <p class="tagline">IT Student | Web Developer | Software Engineer</p>
+            <p class="hero-description">Passionate about learning and creating innovative solutions through code</p>
+            <a href="#contact" class="cta-button">Get In Touch</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <div class="about-text sanitized-content">
+                    <p>Hello! I'm Japheth Musyoki, an enthusiastic IT student with a burning curiosity for technology and software development. What drives me is not just the code I write, but the problems I can solve and the impact I can make.</p>
+                    <p>I believe that every line of code is an opportunity to learn something new. My journey in tech is fueled by an insatiable desire to understand how things work and how I can make them work better. I don't just complete tasks – I dive deep, ask questions, and constantly seek to expand my knowledge.</p>
+                    <p>Whether working independently on a challenging problem or collaborating with a team to bring ideas to life, I bring the same level of dedication, enthusiasm, and commitment to excellence. I'm not just looking for a job – I'm looking for opportunities to grow, contribute, and achieve remarkable things.</p>
+                </div>
+                <div class="about-stats">
+                    <div class="stat">
+                        <span class="stat-number">∞</span>
+                        <span class="stat-label">Curiosity</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">24/7</span>
+                        <span class="stat-label">Learning Mode</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">100%</span>
+                        <span class="stat-label">Passion</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <h2 class="section-title">Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <i class="fab fa-python"></i>
+                    <h3>Python</h3>
+                    <p>Building applications, automation scripts, and backend logic</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fab fa-html5"></i>
+                    <h3>HTML5</h3>
+                    <p>Structuring modern, semantic, and accessible web content</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fab fa-css3-alt"></i>
+                    <h3>CSS3</h3>
+                    <p>Creating responsive, visually appealing designs with Flexbox and Grid</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fab fa-js"></i>
+                    <h3>JavaScript</h3>
+                    <p>Adding interactivity and dynamic features to websites</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fab fa-php"></i>
+                    <h3>PHP</h3>
+                    <p>Server-side development and dynamic web applications</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fas fa-database"></i>
+                    <h3>MySQL</h3>
+                    <p>Database design, management, and complex queries</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fas fa-code"></i>
+                    <h3>API Integration</h3>
+                    <p>Connecting applications with external services and data</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fas fa-laptop-code"></i>
+                    <h3>Software Development</h3>
+                    <p>Creating functional desktop applications and tools</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Personal Qualities Section -->
+    <section id="qualities" class="qualities">
+        <div class="container">
+            <h2 class="section-title">What Sets Me Apart</h2>
+            <div class="qualities-grid">
+                <div class="quality-card">
+                    <i class="fas fa-brain"></i>
+                    <h3>Fast Learner</h3>
+                    <p>I pick up new technologies and concepts quickly, adapting to new challenges with enthusiasm and efficiency.</p>
+                </div>
+                <div class="quality-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Team Player</h3>
+                    <p>I thrive in collaborative environments, contributing ideas and supporting team members to achieve common goals.</p>
+                </div>
+                <div class="quality-card">
+                    <i class="fas fa-user"></i>
+                    <h3>Independent Worker</h3>
+                    <p>Self-motivated and disciplined, I can take ownership of tasks and deliver results without constant supervision.</p>
+                </div>
+                <div class="quality-card">
+                    <i class="fas fa-question-circle"></i>
+                    <h3>Curious Mind</h3>
+                    <p>I ask "why" and "how" constantly, diving deep to understand not just what works, but why it works.</p>
+                </div>
+                <div class="quality-card">
+                    <i class="fas fa-fire"></i>
+                    <h3>Passionate</h3>
+                    <p>I don't just code – I create. Every project is an opportunity to build something meaningful.</p>
+                </div>
+                <div class="quality-card">
+                    <i class="fas fa-bullseye"></i>
+                    <h3>Goal-Oriented</h3>
+                    <p>I set clear objectives and work persistently until I achieve them, always striving for excellence.</p>
+                </div>
+                <div class="quality-card">
+                    <i class="fas fa-gem"></i>
+                    <h3>Attention to Detail</h3>
+                    <p>I believe the difference between good and great is in the details, and I never settle for "good enough."</p>
+                </div>
+                <div class="quality-card">
+                    <i class="fas fa-rocket"></i>
+                    <h3>Always Growing</h3>
+                    <p>I see every challenge as a chance to learn and improve, constantly pushing my boundaries.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- My Potential Section -->
+    <section id="potential" class="potential">
+        <div class="container">
+            <h2 class="section-title">My Potential</h2>
+            <div class="potential-content">
+                <div class="potential-text">
+                    <p>I may not have a portfolio of deployed projects yet, but what I do have is something more valuable: the hunger to learn, the drive to excel, and the ability to turn knowledge into results. Every line of code I've written on my local machine with XAMPP has taught me something valuable, and I'm ready to apply that knowledge to real-world challenges.</p>
+                    <p>I'm not just looking for a job – I'm looking for a place where I can grow, contribute, and make a difference. Give me a challenge, and I'll give you my best. Give me a problem, and I'll find a solution. Give me an opportunity, and I'll prove myself.</p>
+                    <div class="potential-quote">
+                        <i class="fas fa-quote-left"></i>
+                        <p>The only limit to my impact is the opportunity I'm given.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <p>japhmusyoki@gmail.com</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <p>0757 587 756</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <p>Nairobi, Kenya</p>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" class="social-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
+                        <a href="#" class="social-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="social-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <form class="contact-form" id="contactForm" action="#" method="POST">
+                    <div class="form-group">
+                        <input type="text" id="name" name="name" placeholder="Your Name" required pattern="[A-Za-z\s]{2,50}" title="Please enter a valid name (letters and spaces only, 2-50 characters)">
+                        <div class="error-message" id="nameError"></div>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" name="email" placeholder="Your Email" required pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$" title="Please enter a valid email address">
+                        <div class="error-message" id="emailError"></div>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="message" name="message" placeholder="Your Message" rows="5" required minlength="10" maxlength="1000" title="Message must be between 10 and 1000 characters"></textarea>
+                        <div class="error-message" id="messageError"></div>
+                    </div>
+                    <button type="submit" class="submit-btn" id="submitBtn">Send Message</button>
+                    <div class="form-status" id="formStatus"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Japheth Musyoki. Ready for opportunities. Open to challenges.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Loading screen fade out
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('loading').classList.add('fade-out');
+            }, 500);
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar background change on scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+                navbar.style.backdropFilter = 'blur(10px)';
+            } else {
+                navbar.style.background = '#ffffff';
+                navbar.style.backdropFilter = 'none';
+            }
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections and cards
+        document.querySelectorAll('section, .skill-card, .quality-card').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Highlight active navigation link
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - sectionHeight/3)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Secure form handling with validation and sanitization
+        document.addEventListener('DOMContentLoaded', function() {
+            const contactForm = document.getElementById('contactForm');
+            const submitBtn = document.getElementById('submitBtn');
+            const formStatus = document.getElementById('formStatus');
+
+            // Sanitize input function to prevent XSS
+            function sanitizeInput(input) {
+                const div = document.createElement('div');
+                div.textContent = input;
+                return div.innerHTML;
+            }
+
+            // Validate email format
+            function isValidEmail(email) {
+                const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+                return emailRegex.test(email);
+            }
+
+            // Validate name
+            function isValidName(name) {
+                const nameRegex = /^[A-Za-z\s]{2,50}$/;
+                return nameRegex.test(name);
+            }
+
+            // Validate message
+            function isValidMessage(message) {
+                return message.length >= 10 && message.length <= 1000;
+            }
+
+            // Show error for specific field
+            function showError(fieldId, message) {
+                const field = document.getElementById(fieldId);
+                const errorDiv = document.getElementById(fieldId + 'Error');
+                field.classList.add('error');
+                errorDiv.textContent = message;
+                errorDiv.classList.add('visible');
+            }
+
+            // Clear error for specific field
+            function clearError(fieldId) {
+                const field = document.getElementById(fieldId);
+                const errorDiv = document.getElementById(fieldId + 'Error');
+                field.classList.remove('error');
+                errorDiv.textContent = '';
+                errorDiv.classList.remove('visible');
+            }
+
+            // Real-time validation
+            document.getElementById('name').addEventListener('input', function(e) {
+                if (isValidName(e.target.value)) {
+                    clearError('name');
+                } else {
+                    showError('name', 'Please enter a valid name (letters and spaces only, 2-50 characters)');
+                }
+            });
+
+            document.getElementById('email').addEventListener('input', function(e) {
+                if (isValidEmail(e.target.value)) {
+                    clearError('email');
+                } else {
+                    showError('email', 'Please enter a valid email address');
+                }
+            });
+
+            document.getElementById('message').addEventListener('input', function(e) {
+                if (isValidMessage(e.target.value)) {
+                    clearError('message');
+                } else {
+                    showError('message', 'Message must be between 10 and 1000 characters');
+                }
+            });
+
+            // Form submission with security
+            contactForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                // Get form data
+                const name = document.getElementById('name').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const message = document.getElementById('message').value.trim();
+
+                // Validate all fields
+                let isValid = true;
+
+                if (!isValidName(name)) {
+                    showError('name', 'Please enter a valid name (letters and spaces only, 2-50 characters)');
+                    isValid = false;
+                }
+
+                if (!isValidEmail(email)) {
+                    showError('email', 'Please enter a valid email address');
+                    isValid = false;
+                }
+
+                if (!isValidMessage(message)) {
+                    showError('message', 'Message must be between 10 and 1000 characters');
+                    isValid = false;
+                }
+
+                if (!isValid) {
+                    return;
+                }
+
+                // Sanitize inputs
+                const sanitizedName = sanitizeInput(name);
+                const sanitizedEmail = sanitizeInput(email);
+                const sanitizedMessage = sanitizeInput(message);
+
+                // Disable button and show sending state
+                submitBtn.disabled = true;
+                submitBtn.classList.add('sending');
+                submitBtn.textContent = 'Sending...';
+
+                // Simulate form submission (replace with actual API endpoint)
+                try {
+                    // Here you would typically send to your backend
+                    // For now, we'll simulate a successful submission
+                    await new Promise(resolve => setTimeout(resolve, 2000));
+
+                    // Show success message
+                    formStatus.textContent = 'Thank you for your message! I will get back to you soon.';
+                    formStatus.className = 'form-status success';
+                    
+                    // Clear form
+                    contactForm.reset();
+
+                    // Clear any error states
+                    ['name', 'email', 'message'].forEach(field => clearError(field));
+
+                } catch (error) {
+                    // Show error message
+                    formStatus.textContent = 'An error occurred. Please try again later.';
+                    formStatus.className = 'form-status error';
+                } finally {
+                    // Re-enable button
+                    submitBtn.disabled = false;
+                    submitBtn.classList.remove('sending');
+                    submitBtn.textContent = 'Send Message';
+
+                    // Hide status message after 5 seconds
+                    setTimeout(() => {
+                        formStatus.style.display = 'none';
+                        setTimeout(() => {
+                            formStatus.style.display = '';
+                            formStatus.className = 'form-status';
+                        }, 300);
+                    }, 5000);
+                }
+            });
+        });
+
+        // Prevent right-click on images for basic protection
+        document.querySelectorAll('img').forEach(img => {
+            img.addEventListener('contextmenu', (e) => e.preventDefault());
+        });
+
+        // Add CSRF token meta tag (for backend integration)
+        const csrfMeta = document.createElement('meta');
+        csrfMeta.name = 'csrf-token';
+        csrfMeta.content = '<?php echo bin2hex(random_bytes(32)); ?>'; // For PHP backend
+        document.head.appendChild(csrfMeta);
+
+        // Console warning for security
+        console.log('%cStop!', 'color: red; font-size: 50px; font-weight: bold;');
+        console.log('%cThis browser feature is intended for developers. If someone told you to paste something here, it may be a scam.', 'font-size: 16px;');
+    </script>
+
+    <!-- Fallback for browsers with disabled JavaScript -->
+    <noscript>
+        <div style="position: fixed; top: 0; left: 0; right: 0; background: #dc2626; color: white; text-align: center; padding: 10px; z-index: 10000;">
+            Please enable JavaScript for the best experience on this site.
+        </div>
+    </noscript>
+</body>
+</html>
